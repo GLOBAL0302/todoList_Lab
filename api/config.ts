@@ -1,3 +1,3 @@
-export const config ={
-    db:"mongodb://localhost/todoList",
-}
+export const config = {
+  db: 'mongodb://localhost/todoList',
+};

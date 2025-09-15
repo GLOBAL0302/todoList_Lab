@@ -1,29 +1,28 @@
-import express from "express"
-import cors from "cors"
-import mongoose from "mongoose";
-import { config } from "./config";
+import express from 'express';
+import cors from 'cors';
+import mongoose from 'mongoose';
+import { config } from './config';
+import usersRouter from './routers/usersRouter';
+import tasksRouter from './routers/tasksRouter';
 
-
-const app = express()
-const PORT = 8000
-
+const app = express();
+const PORT = 8000;
 
 app.use(express.json());
 app.use(cors());
 
+(app.use('/users', usersRouter), app.use('/tasks', tasksRouter));
 
-const run = async()=>{
+const run = async () => {
+  await mongoose.connect(config.db);
 
-   await mongoose.connect(config.db)
+  app.listen(PORT, () => {
+    console.log(`TodoList is runnning on http://localhost:${PORT}`);
+  });
 
-   app.listen(PORT, ()=>{
-    console.log(`TodoList is runnning on http://localhost:${PORT}`)
-   })
-
-   process.on("exit", async()=>{
+  process.on('exit', async () => {
     mongoose.disconnect();
-   })
-}
+  });
+};
 
-run().catch(error=>console.error(error));
-
+run().catch((error) => console.error(error));
